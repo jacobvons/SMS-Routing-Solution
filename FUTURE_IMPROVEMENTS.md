@@ -2,6 +2,53 @@
 
 This document outlines known limitations and planned improvements for the SMS Routing Service.
 
+## Table of Contents
+
+- [OptOutService - In-Memory Storage Limitations](#optoutservice---in-memory-storage-limitations)
+  - [Current Implementation](#current-implementation)
+  - [Known Limitations](#known-limitations)
+  - [Future Improvements Required](#future-improvements-required)
+    - [1. External Data Store Migration](#1-external-data-store-migration)
+    - [2. Concurrency Considerations](#2-concurrency-considerations)
+    - [3. Scalability Improvements](#3-scalability-improvements)
+    - [4. Throughput Optimizations](#4-throughput-optimizations)
+    - [5. Additional Production Features](#5-additional-production-features)
+- [Performance Considerations](#performance-considerations)
+  - [Current Performance Characteristics](#current-performance-characteristics)
+  - [Expected Performance After Migration](#expected-performance-after-migration)
+  - [Performance Targets](#performance-targets)
+- [Migration Strategy](#migration-strategy)
+  - [Phase 1: Database Integration](#phase-1-database-integration)
+  - [Phase 2: Caching Layer](#phase-2-caching-layer)
+  - [Phase 3: Optimization](#phase-3-optimization)
+  - [Phase 4: Production Hardening](#phase-4-production-hardening)
+- [Testing Considerations](#testing-considerations)
+- [MessageService - In-Memory Storage Limitations](#messageservice---in-memory-storage-limitations)
+  - [Current Implementation](#current-implementation-1)
+  - [Known Limitations](#known-limitations-1)
+  - [Future Improvements Required](#future-improvements-required-1)
+    - [1. External Data Store Migration](#1-external-data-store-migration-1)
+    - [2. Concurrency Considerations](#2-concurrency-considerations-1)
+    - [3. Scalability Improvements](#3-scalability-improvements-1)
+    - [4. Throughput Optimizations](#4-throughput-optimizations-1)
+    - [5. Additional Production Features](#5-additional-production-features-1)
+- [Other Areas for Improvement](#other-areas-for-improvement)
+  - [RoutingService](#routingservice)
+  - [API Enhancements](#api-enhancements)
+  - [Security](#security)
+  - [Observability](#observability)
+- [Extensions](#extensions)
+  - [Enhanced Opt-Out Functionality](#enhanced-opt-out-functionality)
+    - [Extended Phone Number Classification](#extended-phone-number-classification)
+- [Microservices Architecture](#microservices-architecture)
+  - [Current State: Monolithic Architecture](#current-state-monolithic-architecture)
+  - [When to Consider Microservices](#when-to-consider-microservices)
+  - [Proposed Microservices Decomposition](#proposed-microservices-decomposition)
+  - [Migration Strategy](#migration-strategy-1)
+  - [Microservices Infrastructure Requirements](#microservices-infrastructure-requirements)
+  - [Trade-offs: Monolithic vs Microservices](#trade-offs-monolithic-vs-microservices)
+  - [Recommendation](#recommendation)
+
 ## OptOutService - In-Memory Storage Limitations
 
 ### Current Implementation
